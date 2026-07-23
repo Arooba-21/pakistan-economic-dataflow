@@ -1,0 +1,8 @@
+pandas
+sqlalchemy
+psycopg2-binary
+dbt-postgres
+beautifulsoup4
+pdfplumber
+streamlit
+streamlit-autorefresh

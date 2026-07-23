@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: stg_exchange_rates
+    description: "Cleaned exchange rates from raw API data"
+    # Model-level test goes here:
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - rate_date
+            - currency
+
+    columns:
+      - name: rate_date
+        description: "Date of the exchange rate"
+        tests:
+          - not_null
+
+      - name: currency
+        description: "Currency code"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PKR', 'EUR', 'GBP', 'AED', 'SAR', 'CNY', 'INR', 'JPY']
+
+      - name: exchange_rate
+        description: "Exchange rate against USD"
+        tests:
+          - not_null
+
+  - name: stg_gold_prices
+    description: "Cleaned gold prices with daily metrics"
+    columns:
+      - name: price_date
+        tests:
+          - not_null
+          - unique
+
+      - name: price_usd
+        tests:
+          - not_null
+          
+      - name: metal
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['XAU', 'XAG', 'XPT']
+
+  - name: stg_fuel_prices
+    description: "Cleaned fuel prices from PSO"
+    columns:
+      - name: price_date
+        tests:
+          - not_null
+      - name: product_name
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['PREMIER EURO 5', 'HI-CETANE DIESEL EURO 5', 
+                       'LDO', 'SKO', 'JP-1']
+      - name: price_pkr_per_litre
+        tests:
+          - not_null
+
+  - name: stg_gdp_growth
+    description: "yearly gdp growth from IMF API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: gdp_growth_rate
+        tests: 
+          - not_null
+
+  - name: stg_inflation
+    description: "yearly inflation from IMF API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: inflation_rate
+        tests: 
+          - not_null
+
+  - name: stg_unemployment
+    description: "yearly unemployment from IMF API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: unemployment_rate
+        tests: 
+          - not_null
+  - name: stg_government_debt
+    description: "government_debt from IMF API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: government_debt_rate
+        tests: 
+          - not_null
+
+  - name: stg_exports
+    description: "exports data with world bank API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: export_usd
+        tests: 
+          - not_null
+
+  - name: stg_imports
+    description: "imports data with world bank API"
+    columns:
+      - name: year
+        tests: 
+          - not_null
+          - unique
+      - name: import_usd
+        tests: 
+          - not_null
+      
+

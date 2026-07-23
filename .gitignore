@@ -1,0 +1,25 @@
+# Environment
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# dbt
+target/
+dbt_packages/
+logs/
+profiles.yml
+.user.yml
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Database
+*.dump
+
+# OS
+.DS_Store
+Thumbs.db

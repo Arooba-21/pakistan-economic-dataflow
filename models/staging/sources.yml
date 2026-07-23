@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: exchange_rates
+        description: "Raw exchange rates from API"
+      - name: gold_prices
+        description: "Raw gold prices from GoldAPI"
+      - name: fuel_prices
+        description: "Raw fuel prices scraped from PSO"
+      - name: gdp_growth
+        description: "yearly gdp growth from IMF API"
+      - name: inflation
+        description: "yearly inflation from IMF API"
+      - name: unemployment
+        description: "unemployment rate with IMF API"
+      - name: government_debt
+        description: "government_debt rate with IMF API"
+      - name: exports
+        description: "exports data with world bank API"
+      - name: imports
+        description: "imports data with world bank API"
