@@ -111,9 +111,8 @@ Ensure you have **Docker**, **Docker Compose**, and **Python 3.9+** installed on
 ### 2. Clone the Repository
 
 ```bash
-git clone [https://github.com/your-username/pakistan-economic-dataflow.git](https://github.com/Arooba-21/pakistan-economic-dataflow.git)
+git clone https://github.com/Arooba-21/pakistan-economic-dataflow.git
 cd pakistan-economic-dataflow
-
 ```
 
 ### 3. Environment Configuration
