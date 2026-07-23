@@ -2,12 +2,25 @@
 
 An end-to-end Data Engineering pipeline and interactive dashboard designed to extract, transform, orchestrate, and visualize Pakistan's key economic indicators in real-time.
 
----
+## Tech Stack & Tools
 
-##  Live Dashboard
-**[View Live Streamlit Dashboard](your-streamlit-link-here)**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup-00599C?style=flat&logo=python&logoColor=white)
+![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat-square&logo=Apache%20Airflow&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=Streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
----
+| Layer | Technology |
+| --- | --- |
+| **Language** | Python 3.x (`pandas`, `requests`, `BeautifulSoup`, `SQLAlchemy`) |
+| **Database** | PostgreSQL / Supabase |
+| **Transformation** | dbt (`dbt-postgres`) |
+| **Orchestration** | Apache Airflow 2.8.0 (Dockerized) |
+| **Visualization** | Streamlit |
+| **Containerization** | Docker & Docker Compose |
 
 ##  Architecture
 
@@ -15,7 +28,7 @@ An end-to-end Data Engineering pipeline and interactive dashboard designed to ex
 APIs & Web Scraping 
        │
        ▼
-Python Extractors ──► AWS S3 (Raw Storage) ──► PostgreSQL / Supabase
+Python Extractors ──► PostgreSQL / Supabase (Raw Storage)
                                                      │
                                                      ▼
 Streamlit Dashboard ◄── Marts ◄── dbt ◄── Staging (Clean & Deduplicate)
@@ -42,22 +55,6 @@ Streamlit Dashboard ◄── Marts ◄── dbt ◄── Staging (Clean & Ded
 * **Unemployment Rate:** Labor force metrics (*IMF*)
 * **Trade Balance:** Total Exports & Imports (*World Bank API*)
 * **Government Debt:** Total debt as % of GDP (*IMF / World Bank*)
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| **Language** | Python 3.x (`pandas`, `requests`, `BeautifulSoup`, `SQLAlchemy`) |
-| **Database** | PostgreSQL / Supabase |
-| **Transformation** | dbt (`dbt-postgres`) |
-| **Orchestration** | Apache Airflow 2.8.0 (Dockerized) |
-| **Cloud Storage** | AWS S3 / LocalStack |
-| **Visualization** | Streamlit |
-| **Containerization** | Docker & Docker Compose |
-
----
 
 ## Project Structure
 
@@ -114,8 +111,8 @@ Ensure you have **Docker**, **Docker Compose**, and **Python 3.9+** installed on
 ### 2. Clone the Repository
 
 ```bash
-git clone [https://github.com/your-username/pakistan-economic-dashboard.git](https://github.com/your-username/pakistan-economic-dashboard.git)
-cd pakistan-economic-dashboard
+git clone [https://github.com/your-username/pakistan-economic-dataflow.git](https://github.com/Arooba-21/pakistan-economic-dataflow.git)
+cd pakistan-economic-dataflow
 
 ```
 
@@ -153,7 +150,5 @@ dbt test
 ```bash
 streamlit run streamlit_dashboard/app.py
 
-
-```
 
 ```
