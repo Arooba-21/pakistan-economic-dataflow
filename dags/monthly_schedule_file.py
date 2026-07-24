@@ -45,5 +45,11 @@ dbt_task = BashOperator(
     ''',
     dag=dag
 )
-# Flow - sab parallel, phir dbt
-[gdp_task, inf_task, unemp_task, exp_task, imp_task, debt_task] >> dbt_task
+sync_task = BashOperator(
+    task_id='sync_to_supabase',
+    bash_command='python /opt/airflow/project/dags/daily_supa_data.py',
+    dag=dag
+)
+
+# Flow - sab parallel, phir dbt, phir supabase sync
+[gdp_task, inf_task, unemp_task, exp_task, imp_task, debt_task] >> dbt_task >> sync_task
