@@ -17,4 +17,3 @@ for table in MARTS_TABLES:
     df = pd.read_sql(f"SELECT * FROM marts.{table}", local_engine)
     df.to_sql(table, supabase_engine, schema="marts", if_exists="replace", index=False)
     print(f"Synced {table}: {len(df)} rows")
-
