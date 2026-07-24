@@ -11,7 +11,7 @@ local_engine = create_engine(
 )
 supabase_engine = create_engine(os.getenv("SUPABASE_URL"))
 
-MARTS_TABLES = ["exchange_summary", "fuel_analysis", "gdp_growth", "gold_pkr_summary", "government_debt_summary", "inflation_summary", "trade_summary","unemployment_rate"]  # apne actual marts table names dalo
+MARTS_TABLES = ["exchange_summary", "fuel_analysis", "gdp_growth", "gold_pkr_summary", "government_debt_summary", "inflation_summary", "trade_summary","unemployment_rate"]  
 
 for table in MARTS_TABLES:
     df = pd.read_sql(f"SELECT * FROM marts.{table}", local_engine)
