@@ -1,6 +1,9 @@
 # 🇵🇰 Pakistan Economic Dashboard
 
-An end-to-end Data Engineering pipeline and interactive dashboard designed to extract, transform, orchestrate, and visualize Pakistan's key economic indicators in real-time.
+An end-to-end Data Engineering pipeline and interactive dashboard designed to extract, transform, orchestrate, and visualize Pakistan's key economic indicators daily and monthly.
+
+## Why this project
+Exchange rates, gold prices, fuel prices and macro indicators sit on different websites and APIs. This pipeline collects them on a schedule, cleans them, stores them in PostgreSQL, and shows them in one dashboard.
 
 ## Tech Stack & Tools
 
@@ -151,3 +154,14 @@ streamlit run streamlit_dashboard/app.py
 
 
 ```
+
+## Next steps (not built yet)
+Idempotent loads, handling of late-arriving data, change data capture.
+
+
+## Data quality and design choices
+- Duplicates are removed in the staging layer (DISTINCT ON)
+- Safe division with NULLIF
+- dbt tests, including a composite uniqueness test from dbt_utils
+- Raw tables are append-only, so history is kept
+- Credentials stay in .env, not in code
